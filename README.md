@@ -63,7 +63,7 @@ HACKTHGTG/
 ├── app.py              # Streamlit caregiver dashboard
 ├── camera.py           # OpenCV CCTV playback demo (press 'j' to send a fall alert)
 ├── style.css           # Dashboard styling
-├── \*.mp4               # Demo CCTV clips (sleeping, reading, chatting, fall)
+├── \\\*.mp4               # Demo CCTV clips (sleeping, reading, chatting, fall)
 └── backend/
     ├── main.py         # FastAPI API that calls Gemini
     ├── check.py        # Checks that the Gemini API key works
@@ -102,7 +102,7 @@ Click **🔄 INITIATE AGENT PATROL** to run a scenario.
 Create `backend/.env` with your own Gemini API key:
 
 ```
-GEMINI\_API\_KEY=your\_key\_here
+GEMINI\\\_API\\\_KEY=your\\\_key\\\_here
 ```
 
 Then:
@@ -135,6 +135,6 @@ python -m uvicorn main:app --port 8080
 
 * Danish
 * *Farah Alisa*
-
-
+* *Anees*
+* *Farahdina*
 
