@@ -1,0 +1,9 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.mp4
+*.avi
+*.jpg
+*.png
+dataset/
