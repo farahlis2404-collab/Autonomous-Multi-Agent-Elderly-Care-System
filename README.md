@@ -1,140 +1,207 @@
-# SentinAI 🛡️
+# 🛡️ SentinAI
+### Autonomous Multi-Agent Elderly Care System
 
-**Autonomous Multi-Agent Elderly Care System**
+**An AI-powered elderly care monitoring system designed to support caregivers through intelligent activity monitoring, event analysis and automated alerts.**
 
-SentinAI is a caregiver dashboard that watches CCTV footage of an elderly person at home, recognises what they are doing (sleeping, reading, chatting, or falling), and uses Google Gemini to decide what action to take. When a fall is detected, it creates an urgent alert message for the family.
+SentinAI is a multi-agent elderly care prototype that combines computer vision, AI reasoning and real-time dashboard monitoring to help caregivers identify potentially critical situations involving elderly individuals living independently.
 
-\---
+The system analyses CCTV footage, interprets detected activities using Google Gemini and provides caregivers with situational updates, alerts and recommendations through an interactive dashboard.
 
-## 💡 The Problem
+---
 
-Many senior citizens live alone or are left alone for long periods. When something goes wrong, such as a fall, nobody may know for hours. Caregivers can't watch CCTV all day.
+## 🎯 Problem Statement
 
-## ✅ Our Solution
+Elderly individuals who live alone or spend extended periods without supervision may face safety risks, particularly when experiencing falls or other emergencies.
 
-SentinAI acts as an AI agent that "patrols" the cameras for the caregiver:
+Traditional CCTV monitoring requires continuous human supervision, making it difficult for caregivers to monitor multiple situations throughout the day.
 
-1. **Vision Agent** looks at the CCTV feed and identifies the person's behaviour.
-2. The detected event is sent to our **backend on Google Cloud Run**.
-3. **Gemini 2.5 Flash** reasons about the event and decides on a response.
-4. The **caregiver dashboard** updates instantly with the status (🟢 Safe / 🔴 Critical), notification history and a recommendation.
+SentinAI aims to address this challenge through AI-assisted monitoring and intelligent event analysis.
 
-\---
+## 💡 Proposed Solution
 
-## ✨ Features
+SentinAI introduces an autonomous monitoring workflow consisting of:
 
-* 🤖 **Agent Patrol**: checks CCTV scenes and analyses behaviour
-* 🚦 **Live status indicator**: Green (safe) or Red (critical: fall)
-* 🧠 **Gemini reasoning**: writes an urgent family alert for falls and a daily log for normal activities
-* 🔔 **Notification history**: latest events with timestamps
-* 💡 **Care recommendations**: suggestion for each situation
-* 🚨 **Action Center**: one-click "Call Ambulance" button (simulated)
+1. **Vision Agent** – Analyses CCTV footage and identifies activities or events.
+2. **Backend Processing** – Receives detected events through a FastAPI backend.
+3. **AI Reasoning Agent** – Uses Google Gemini 2.5 Flash to interpret events and determine appropriate responses.
+4. **Caregiver Dashboard** – Displays safety status, event history, alerts and recommendations.
 
-\---
+## ✨ Key Features
 
-## 🏗️ Architecture
+- 🤖 **Autonomous Agent Patrol** – Monitors CCTV scenarios and analyses elderly activities.
+- 👁️ **Activity Monitoring** – Demonstrates activities such as sleeping, reading, chatting and falling.
+- 🚦 **Live Safety Status** – Displays safe and critical status indicators.
+- 🧠 **AI-Powered Reasoning** – Uses Gemini 2.5 Flash to generate contextual responses.
+- 🔔 **Event Notification History** – Displays detected events with timestamps.
+- 💡 **Intelligent Recommendations** – Provides suggested actions based on detected situations.
+- 🚨 **Emergency Action Center** – Includes a simulated ambulance call action.
 
-```
- CCTV video ──► Vision Agent ──► FastAPI backend ──► Gemini 2.5 Flash
- (app.py /       (detects event)   (Google Cloud Run)     (decides action)
-  camera.py)                                   │
-                                               ▼
-                          Streamlit caregiver dashboard (app.py)
-```
+## 🏗️ System Architecture
 
-\---
-
-## 🛠️ Tech Stack
-
-|Part|Technology|
-|-|-|
-|Dashboard|Streamlit, custom CSS|
-|Backend API|FastAPI, Uvicorn, Pydantic|
-|AI reasoning|Google Gemini 2.5 Flash (`google-genai`)|
-|Deployment|Docker, Google Cloud Run|
-|Video|OpenCV (`camera.py`)|
-
-\---
-
-## 📁 Project Structure
-
-```
-HACKTHGTG/
-├── app.py              # Streamlit caregiver dashboard
-├── camera.py           # OpenCV CCTV playback demo (press 'j' to send a fall alert)
-├── style.css           # Dashboard styling
-├── \\\*.mp4               # Demo CCTV clips (sleeping, reading, chatting, fall)
-└── backend/
-    ├── main.py         # FastAPI API that calls Gemini
-    ├── check.py        # Checks that the Gemini API key works
-    ├── requirements.txt
-    └── Dockerfile      # For deploying to Cloud Run
+```text
+       CCTV Video Feed
+              |
+              ▼
+         Vision Agent
+       (Activity Detection)
+              |
+              ▼
+        FastAPI Backend
+       (Event Processing)
+              |
+              ▼
+       Google Gemini 2.5 Flash
+         (AI Reasoning)
+              |
+              ▼
+     Streamlit Caregiver Dashboard
+              |
+       ┌──────┴──────┐
+       ▼             ▼
+   Safety Status   Event Alerts
+       |
+       ▼
+  Care Recommendations
 ```
 
-\---
+## 🛠️ Technology Stack
 
-## 🚀 How to Run
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend Dashboard | Streamlit, HTML/CSS |
+| Backend API | FastAPI, Uvicorn, Pydantic |
+| AI Integration | Google Gemini 2.5 Flash |
+| Computer Vision | OpenCV |
+| AI SDK | Google GenAI |
+| Deployment | Docker, Google Cloud Run |
+| Version Control | Git, GitHub |
 
-### 1\. Clone the repo
+## 📂 Project Structure
+
+```text
+Autonomous-Multi-Agent-Elderly-Care-System/
+│
+├── backend/
+│   ├── main.py
+│   ├── check.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── app.py
+├── camera.py
+├── style.css
+│
+├── HACKGTG.mp4
+├── baca.mp4
+├── berborak.mp4
+├── demo_jatuh.mp4
+├── demo_makan.mp4
+├── demo_sihat.mp4
+├── tidur.mp4
+│
+├── .gitignore
+└── README.md
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+- Google Gemini API key (for backend AI integration)
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Danishfrhn0408/HACKTHGTG.git
-cd HACKTHGTG
+git clone https://github.com/farahlis2404-collab/Autonomous-Multi-Agent-Elderly-Care-System.git
+
+cd Autonomous-Multi-Agent-Elderly-Care-System
 ```
 
-### 2\. Install the libraries
+### 2. Install Dependencies
 
 ```bash
 python -m pip install -r backend/requirements.txt
+
 python -m pip install opencv-python
 ```
 
-### 3\. Run the dashboard
+### 3. Run the Streamlit Dashboard
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Click **🔄 INITIATE AGENT PATROL** to run a scenario.
+Open the local URL displayed in your terminal to access the dashboard.
 
-### 4\. (Optional) Run the backend locally
+Click **INITIATE AGENT PATROL** to run a monitoring scenario.
 
-Create `backend/.env` with your own Gemini API key:
+### 4. Configure the Backend (Optional)
 
+Create a `.env` file inside the `backend` directory:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
 ```
-GEMINI\\\_API\\\_KEY=your\\\_key\\\_here
-```
 
-Then:
+Run the backend:
 
 ```bash
 cd backend
+
 python -m uvicorn main:app --port 8080
 ```
 
-> ⚠️ Never commit the `.env` file. It is already listed in `.gitignore`.
+**Important:** Keep API keys private. Never commit `.env` files to GitHub.
 
-\---
+## 🎬 Demonstration
 
-## 📌 Current Status (Hackathon Prototype)
+The repository includes demonstration videos showing different elderly care scenarios, including:
 
-* In this demo, the dashboard picks a CCTV scenario at random and uses pre-labelled events. A real vision model (e.g. YOLOv8) is the next step.
-* The "Call Ambulance" button is a simulation and does not contact real emergency services.
-* Gemini's message is shown on the dashboard. Sending it to WhatsApp is planned.
+- Sleeping
+- Reading
+- Chatting
+- Falling
+- Eating
+- General activity monitoring
 
-## 🔭 Future Work
+Refer to the demonstration video files in the repository.
 
-* Real-time fall detection with a trained vision model
-* WhatsApp or SMS alerts to family members
-* Support for several cameras and rooms
-* Health trends over time (sleep, activity)
+## ⚠️ Project Limitations
 
-\---
+This project was developed as a hackathon prototype.
 
-## 👥 Team
+- The current dashboard uses predefined CCTV scenarios and pre-labelled events.
+- A fully trained real-time computer vision model is a potential future enhancement.
+- The ambulance call feature is simulated and does not contact actual emergency services.
+- WhatsApp notification integration is planned but not currently implemented.
 
-* Danish
-* *Farah Alisa*
-* *Anees*
-* *Farahdina*
+This prototype is intended for demonstration and does not replace professional caregiving or emergency response services.
 
+## 🔭 Future Enhancements
+
+- Real-time elderly activity recognition using trained computer vision models.
+- Automated WhatsApp or SMS notifications to family members.
+- Multi-camera monitoring support.
+- Historical activity tracking and analytics.
+- Improved AI-based risk assessment and contextual recommendations.
+
+## 👥 Team Members
+
+Developed collaboratively as a hackathon project.
+
+- Danish
+- Farah Alisa
+- Anees
+- Farahdina
+
+## 🔗 Project References
+
+- **Current Repository:** [Autonomous Multi-Agent Elderly Care System](https://github.com/farahlis2404-collab/Autonomous-Multi-Agent-Elderly-Care-System)
+- **Original Team Repository:** [HACKTHGTG](https://github.com/Danishfrhn0408/HACKTHGTG)
+
+---
+
+*Built collaboratively with the aim of exploring how Artificial Intelligence can contribute to safer and smarter elderly care.*
